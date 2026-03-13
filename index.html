@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Nassima Show 💜</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#c8a8ff,#e6ccff);
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+
+/* animated stars */
+
+body::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background-image:radial-gradient(white 2px, transparent 2px);
+background-size:40px 40px;
+opacity:0.4;
+animation:stars 15s linear infinite;
+}
+
+@keyframes stars{
+0%{transform:translateY(0);}
+100%{transform:translateY(200px);}
+}
+
+.card{
+
+background:#f3eaff;
+padding:30px;
+width:90%;
+max-width:420px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+
+}
+
+h1{
+color:#8a5cff;
+}
+
+p{
+color:#444;
+font-size:17px;
+}
+
+img{
+width:150px;
+border-radius:15px;
+margin:20px 0;
+}
+
+.buttons{
+display:flex;
+justify-content:space-between;
+margin-top:20px;
+}
+
+button{
+
+border:none;
+background:#d7b5ff;
+padding:10px 20px;
+border-radius:20px;
+font-weight:bold;
+cursor:pointer;
+
+}
+
+button:hover{
+background:#c493ff;
+}
+
+.music{
+margin-top:15px;
+background:#ffb6d9;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="music.mp3" type="audio/mp3">
+</audio>
+
+<div class="card">
+
+<h1 id="title">Welcome to The Nassima Show 💜</h1>
+
+<p id="text">
+A little game about why you're special to me.
+</p>
+
+<img id="image" src="https://wallpapercave.com/wp/wp10768142.jpg">
+
+<div class="buttons">
+<button onclick="prev()">Back</button>
+<button onclick="next()">Next</button>
+</div>
+
+<button class="music" onclick="playMusic()">🎵 Play Music</button>
+
+</div>
+
+<script>
+
+const pages=[
+
+{
+title:"The Nassima Show 💜",
+text:"This is a little game just for you.",
+img:"https://wallpapercave.com/wp/wp10768142.jpg"
+},
+
+{
+title:"1️⃣ You became my favorite person",
+text:"Out of everyone I know, you became the person I enjoy talking to the most.",
+img:"https://wallpapercave.com/wp/wp9427804.jpg"
+},
+
+{
+title:"2️⃣ I feel free talking to you",
+text:"With you I can say anything and just be myself.",
+img:"https://wallpapercave.com/wp/wp9427807.jpg"
+},
+
+{
+title:"3️⃣ You know my secrets",
+text:"And you keep them safe like they're treasures.",
+img:"https://wallpapercave.com/wp/wp10768145.jpg"
+},
+
+{
+title:"4️⃣ You make boring days better",
+text:"Even a simple conversation with you can make my day better.",
+img:"https://wallpapercave.com/wp/wp9427813.jpg"
+},
+
+{
+title:"5️⃣ You understand me",
+text:"Sometimes without me even explaining things.",
+img:"https://wallpapercave.com/wp/wp10768144.jpg"
+},
+
+{
+title:"6️⃣ Talking with you feels natural",
+text:"Like we've known each other forever.",
+img:"https://wallpapercave.com/wp/wp9427809.jpg"
+},
+
+{
+title:"7️⃣ You make me smile",
+text:"Even when I'm not in the mood to smile.",
+img:"https://wallpapercave.com/wp/wp9427816.jpg"
+},
+
+{
+title:"8️⃣ Final message",
+text:"You're truly someone special to me. Thanks for being part of my life 💜",
+img:"https://wallpapercave.com/wp/wp10768141.jpg"
+}
+
+]
+
+let index=0
+
+function showPage(){
+
+document.getElementById("title").innerText=pages[index].title
+document.getElementById("text").innerText=pages[index].text
+document.getElementById("image").src=pages[index].img
+
+}
+
+function next(){
+
+index++
+
+if(index>=pages.length){
+index=0
+}
+
+showPage()
+
+}
+
+function prev(){
+
+index--
+
+if(index<0){
+index=pages.length-1
+}
+
+showPage()
+
+}
+
+function playMusic(){
+
+document.getElementById("bgMusic").play()
+
+}
+
+</script>
+
+</body>
+
+</html>
